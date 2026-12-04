@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown 10 Phút</title>
+  <style>
+    body { display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; background: #f4f4f9; margin: 0; }
+    #timer { font-size: 64px; font-weight: bold; padding: 24px 48px; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    
+    /* Animation phóng to & đổi màu đỏ khi dưới 1 phút */
+    .warning { color: #dc2626; animation: pulse 1s infinite; }
+    @keyframes pulse {
+      50% { transform: scale(1.1); }
+    }
+
+    /* Modal thông báo hết giờ */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+    .modal-box { background: #fff; padding: 24px 36px; border-radius: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="timer">10:00</div>
+
+  <div id="modal" class="modal">
+    <div class="modal-box">
+      <h2>Hết thời gian!</h2>
+      <p>Đã kết thúc 10 phút đếm ngược.</p>
+      <button onclick="location.reload()">Đóng</button>
+    </div>
+  </div>
+
+  <script>
+    let time = 600; // 10 phút = 600 giây
+    const timerEl = document.getElementById("timer");
+    const modalEl = document.getElementById("modal");
+
+    const interval = setInterval(() => {
+      time--;
+
+      const mins = String(Math.floor(time / 60)).padStart(2, "0");
+      const secs = String(time % 60).padStart(2, "0");
+      timerEl.textContent = `${mins}:${secs}`;
+
+      // Dưới 1 phút thì bật animation
+      if (time < 60 && time > 0) {
+        timerEl.classList.add("warning");
+      }
+
+      // Hết giờ thì dừng interval (tránh memory leak) và hiện modal
+      if (time <= 0) {
+        clearInterval(interval);
+        modalEl.style.display = "flex";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
